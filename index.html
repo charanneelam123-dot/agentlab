@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentLab · Repair console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111519;color:#e6ebee;font:15px 'Segoe UI',sans-serif}main{max-width:1300px;margin:auto;padding:0 4vw}header,.row,.stats,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:76px;border-bottom:1px solid #30363c}b{font-size:22px;letter-spacing:-.7px}i{color:#abf89c;font-style:normal}small,label,.tag{font:12px Consolas,monospace;color:#a6b4bf}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.7px;margin:0 0 8px}nav{margin:42px 0 30px}button,select{font:14px inherit;font-family:inherit;font-size:14px;padding:11px 16px;border-radius:6px;border:1px solid #37414b;color:inherit;background:#1a2026;cursor:pointer}button:hover,select:hover{border-color:#abf89c}button:disabled{opacity:.5}#start{background:#abf89c;color:#102014;font-weight:bold}.stats{border-block:1px solid #333b42;padding:22px 0;margin-bottom:28px}.stats strong{display:block;font:28px Consolas;margin-top:7px}.layout{display:grid;grid-template-columns:30% minmax(0,1fr);gap:24px}aside{max-height:680px;overflow:auto}aside button{width:100%;text-align:left;background:none;border:1px solid transparent;border-bottom-color:#30363c;padding:15px 10px}button.on{background:#222b30;border-color:#44525a}article{background:#191f24;padding:24px;border:1px solid #303b42;border-radius:10px;min-width:0}h2{font-size:20px;margin:0;overflow-wrap:anywhere}.review,.plus{color:#abf89c}.error,.failed,.minus{color:#ffa994}.running{color:#8aceff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1216;padding:16px;line-height:1.6;border-radius:6px;font-size:13px}details{border-top:1px solid #333b42;padding:12px 0}summary{cursor:pointer}summary small{float:right}p{color:#b8c4cc;line-height:1.6}footer{padding:30px 0}#list{margin-top:12px}a{color:#abf89c}@media(max-width:740px){.layout{grid-template-columns:1fr}aside{max-height:215px}.stats div{width:45%}article{padding:14px}nav{margin:24px 0}}
+</style>
+<main><header><b><i>⟨/⟩</i> AgentLab</b><small id="live">Connecting…</small></header>
+<nav><div><h1>Repair console</h1><small>Python · LangGraph · WASI</small></div><div class="row"><select aria-label="Bug" id="pick"></select><button id="start">▶ Run repair</button></div></nav>
+<div class="stats" id="stats"></div>
+<div class="layout"><aside><div class="row"><label>RUN HISTORY</label><select id="filter" aria-label="Filter runs"><option value="">All runs</option><option>review</option><option>failed</option><option>error</option><option>running</option></select></div><div id="list"></div></aside><article id="view">Waiting for a run…</article></div>
+<footer><small id="hist"></small><p>Review means every supplied test passed. A human still needs to inspect the patch.</p></footer></main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let current='',last='',data
+const state=r=>r.at(-1).status||'running'
+function draw(){
+let all=Object.entries(data.runs).reverse(),runs=all.filter(([k,r])=>!$('filter').value||state(r)==$('filter').value)
+let events=all.flatMap(x=>x[1])
+$('stats').innerHTML=[['TOTAL RUNS',all.length],['READY FOR REVIEW',all.filter(([k,r])=>state(r)=='review').length],['REGRESSIVE PATCHES',events.filter(e=>e.regressions?.length).length],['MODEL TOKENS',events.reduce((s,e)=>s+(e.input||0)+(e.output||0),0).toLocaleString()]].map(([a,b])=>'<div><label>'+a+'</label><strong>'+b+'</strong></div>').join('')
+$('hist').textContent='BugsInPy · '+data.history+'/100 historical predictions · '+data.exact+' exact replacements · separate from test results'
+if(!runs.some(([k])=>k==current))current=runs[0]?.[0]
+$('list').innerHTML=runs.map(([k,r])=>'<button class="'+(k==current?'on':'')+'" data-key="'+k+'"><div class="row">'+esc(r[0].file)+'<span class="tag '+state(r)+'">'+state(r)+'</span></div><small>'+k+' · '+(r[0].budget?'Ollama':'AST search')+'</small></button>').join('')
+if(!current){last='';$('view').textContent='No matching runs';return}
+let r=data.runs[current],z=r.at(-1),base=r.find(e=>e.stage=='Baseline'),diff=r.filter(e=>e.diff).at(-1)?.diff
+if(last===current+r.length)return
+last=current+r.length
+$('view').innerHTML='<div class="row"><h2>'+esc(r[0].file)+'</h2><small>'+current+' · '+(z.at-r[0].at).toFixed(1)+' s</small></div><p>'+esc(base?.example||z.reason||r[0].issue.slice(0,180))+'</p>'+(diff?'<label>LATEST PATCH</label><pre>'+diff.split('\n').map(l=>'<span class="'+(l.startsWith('+')?'plus':l.startsWith('-')?'minus':'')+'">'+esc(l)+'</span>').join('\n')+'</pre>':'')+'<p class="'+state(r)+'">'+esc(z.reason||'Working…')+'</p>'+r.map(({at,stage,...e})=>'<details><summary>'+esc(stage)+' '+(e.total?e.passed+'/'+e.total:'')+'<small>+'+(at-r[0].at).toFixed(2)+' s</small></summary><pre>'+esc(JSON.stringify(e,null,2))+'</pre></details>').join('')
+}
+$('list').onclick=e=>{current=e.target.closest('button')?.dataset.key;draw()}
+$('filter').onchange=draw
+async function refresh(){try{data=await (await fetch('/data')).json();$('live').textContent='● Local session · live';if(!$('pick').options.length){for(let n of data.names)$('pick').add(new Option(n,n));$('pick').value='gcd'}$('start').disabled=data.busy;$('start').textContent=data.busy?'Running…':'▶ Run repair';draw()}catch{$('live').textContent='Disconnected'}}
+$('start').onclick=async()=>{$('start').disabled=true;let r=await fetch('/run/'+$('pick').value,{method:'POST',headers:{'x-lab':'__TOKEN__'}});if(!r.ok)alert('Unable to start. Reload the page.');current='';$('filter').value='';refresh()}
+refresh();setInterval(refresh,2000)
+</script></html>

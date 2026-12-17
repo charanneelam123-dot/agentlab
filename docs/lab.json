@@ -1,0 +1,405 @@
+{
+  "bitcount": {
+    "seconds": 1.35,
+    "status": "error",
+    "trace": []
+  },
+  "find_in_sorted": {
+    "seconds": 31.58,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(start, mid-1)",
+          "old": "return -1"
+        },
+        "model": "llama3.2",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "{'old': 'return -1', 'new': 'return binsearch(start, mid-1)'} failed. find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 14.766,
+        "tokens": 381,
+        "total": 7
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(start, mid-1)",
+          "old": "return -1"
+        },
+        "model": "llama3.2",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "{'old': 'return -1', 'new': 'return binsearch(start, mid-1)'} failed. find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 4.688,
+        "tokens": 357,
+        "total": 7
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(start, mid-1)",
+          "old": "return -1"
+        },
+        "model": "llama3.2",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "{'old': 'return -1', 'new': 'return binsearch(start, mid-1)'} failed. find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 5.875,
+        "tokens": 357,
+        "total": 7
+      }
+    ]
+  },
+  "gcd": {
+    "seconds": 26.34,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return gcd(b % a, a)",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "{'old': 'return gcd(a % b, b)', 'new': 'return gcd(b % a, a)'} failed. gcd([13, 13]) expected 13, got 'ZeroDivisionError'",
+        "seconds": 6.64,
+        "tokens": 224,
+        "total": 6
+      },
+      {
+        "choices": null,
+        "edit": {},
+        "model": "llama3.2",
+        "reject": "{} rejected: 'old'",
+        "seconds": 13.313,
+        "tokens": 387
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return gcd(b % a, a)",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "{'old': 'return gcd(a % b, b)', 'new': 'return gcd(b % a, a)'} failed. gcd([13, 13]) expected 13, got 'ZeroDivisionError'",
+        "seconds": 3.188,
+        "tokens": 213,
+        "total": 6
+      }
+    ]
+  },
+  "get_factors": {
+    "seconds": 26.5,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [] if n == 1 else",
+          "old": "return []"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'return []', 'new': 'return [] if n == 1 else'} rejected: Old line must match exactly once in function body",
+        "seconds": 11.656,
+        "tokens": 293
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [] if n == 1 else",
+          "old": "return []"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'return []', 'new': 'return [] if n == 1 else'} rejected: Old line must match exactly once in function body",
+        "seconds": 7.203,
+        "tokens": 297
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [] if n == 1 else",
+          "old": "return []"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'return []', 'new': 'return [] if n == 1 else'} rejected: Old line must match exactly once in function body",
+        "seconds": 5.875,
+        "tokens": 296
+      }
+    ]
+  },
+  "is_valid_parenthesization": {
+    "seconds": 41.71,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "depth = 0",
+          "old": "depth -= 1"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "{'old': 'depth -= 1', 'new': 'depth = 0'} failed. is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 8.734,
+        "tokens": 255,
+        "total": 3
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "depth = 0",
+          "old": "depth -= 1"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "{'old': 'depth -= 1', 'new': 'depth = 0'} failed. is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 17.75,
+        "tokens": 279,
+        "total": 3
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "depth = 0",
+          "old": "depth -= 1"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "{'old': 'depth -= 1', 'new': 'depth = 0'} failed. is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 6.375,
+        "tokens": 279,
+        "total": 3
+      }
+    ]
+  },
+  "levenshtein": {
+    "seconds": 2.0,
+    "status": "error",
+    "trace": []
+  },
+  "lis": {
+    "seconds": 28.83,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "ends = {0: i}",
+          "old": "ends = {}"
+        },
+        "model": "llama3.2",
+        "passed": 0,
+        "regressions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reject": "{'old': 'ends = {}', 'new': 'ends = {0: i}'} failed. lis([[]]) expected 0, got 'UnboundLocalError'",
+        "seconds": 11.344,
+        "tokens": 330,
+        "total": 12
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "ends = {0: i}",
+          "old": "ends = {}"
+        },
+        "model": "llama3.2",
+        "passed": 0,
+        "regressions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reject": "{'old': 'ends = {}', 'new': 'ends = {0: i}'} failed. lis([[]]) expected 0, got 'UnboundLocalError'",
+        "seconds": 7.531,
+        "tokens": 337,
+        "total": 12
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "ends = {0: i}",
+          "old": "ends = {}"
+        },
+        "model": "llama3.2",
+        "passed": 0,
+        "regressions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "reject": "{'old': 'ends = {}', 'new': 'ends = {0: i}'} failed. lis([[]]) expected 0, got 'UnboundLocalError'",
+        "seconds": 4.031,
+        "tokens": 337,
+        "total": 12
+      }
+    ]
+  },
+  "max_sublist_sum": {
+    "seconds": 22.13,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "max_ending_here = min(max_ending_here + x, 0)",
+          "old": "max_ending_here = max_ending_here + x"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          2
+        ],
+        "reject": "{'old': 'max_ending_here = max_ending_here + x', 'new': 'max_ending_here = min(max_ending_here + x, 0)'} failed. max_sublist_sum([[4, -5, 2, 1, -1, 3]]) expected 5, got 0",
+        "seconds": 9.094,
+        "tokens": 320,
+        "total": 6
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "max_ending_here = min(max_ending_here + x, 0)",
+          "old": "max_ending_here = max_ending_here + x"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          2
+        ],
+        "reject": "{'old': 'max_ending_here = max_ending_here + x', 'new': 'max_ending_here = min(max_ending_here + x, 0)'} failed. max_sublist_sum([[4, -5, 2, 1, -1, 3]]) expected 5, got 0",
+        "seconds": 6.063,
+        "tokens": 359,
+        "total": 6
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "max_ending_here = min(max_ending_here + x, 0)",
+          "old": "max_ending_here = max_ending_here + x"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          2
+        ],
+        "reject": "{'old': 'max_ending_here = max_ending_here + x', 'new': 'max_ending_here = min(max_ending_here + x, 0)'} failed. max_sublist_sum([[4, -5, 2, 1, -1, 3]]) expected 5, got 0",
+        "seconds": 3.375,
+        "tokens": 359,
+        "total": 6
+      }
+    ]
+  },
+  "pascal": {
+    "seconds": 40.35,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {},
+        "model": "llama3.2",
+        "reject": "{} rejected: 'old'",
+        "seconds": 19.578,
+        "tokens": 471
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "rows = [1]",
+          "old": "rows = [[1]],"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'rows = [[1]],', 'new': 'rows = [1]'} rejected: Old line must match exactly once in function body",
+        "seconds": 10.954,
+        "tokens": 314
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "rows = [1]",
+          "old": "rows = [[1]],"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'rows = [[1]],', 'new': 'rows = [1]'} rejected: Old line must match exactly once in function body",
+        "seconds": 8.469,
+        "tokens": 339
+      }
+    ]
+  },
+  "quicksort": {
+    "seconds": 67.78,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x <= pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater",
+          "old": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater', 'new': 'pivot = arr[0]; less",
+        "seconds": 20.641,
+        "tokens": 525
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x <= pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater",
+          "old": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater', 'new': 'pivot = arr[0]; less",
+        "seconds": 14.844,
+        "tokens": 508
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x <= pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater",
+          "old": "pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater"
+        },
+        "model": "llama3.2",
+        "reject": "{'old': 'pivot = arr[0]; lesser = quicksort([x for x in arr[1:] if x < pivot]); greater = quicksort([x for x in arr[1:] if x > pivot]); return lesser + [pivot] + greater', 'new': 'pivot = arr[0]; less",
+        "seconds": 30.875,
+        "tokens": 508
+      }
+    ]
+  }
+}

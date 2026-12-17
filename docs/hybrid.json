@@ -1,0 +1,1236 @@
+{
+  "bitcount": {
+    "extra": 20,
+    "seconds": 1.77,
+    "sha": "24bb1001486884324441e3fd0605c80ffffa6a7306ccf58ae950a6e4e34c6528",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 4,
+        "edit": {
+          "new": "n &= n - 1",
+          "old": "n ^= n - 1"
+        },
+        "model": "cached Llama",
+        "passed": 9,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 9
+      }
+    ]
+  },
+  "find_in_sorted": {
+    "extra": 20,
+    "seconds": 12.63,
+    "sha": "36b584bf56ae774a500fbfe51e7a473b7819f00723feb4b9c4651aa496f8246e",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 18,
+        "edit": {
+          "new": "elif x >= arr[mid]:",
+          "old": "elif x > arr[mid]:"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "choices": 18,
+        "edit": {
+          "new": "return binsearch(0 + 1, len(arr))",
+          "old": "return binsearch(0, len(arr))"
+        },
+        "model": "cached Llama",
+        "passed": 4,
+        "regressions": [
+          0
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got 4",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "choices": 18,
+        "edit": {
+          "new": "elif x < arr[mid]:",
+          "old": "elif x > arr[mid]:"
+        },
+        "model": "cached Llama",
+        "passed": 4,
+        "regressions": [
+          3
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 3",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if start != end:",
+          "old": "if start == end:"
+        },
+        "model": "AST search",
+        "passed": 3,
+        "regressions": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got -1",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if start <= end:",
+          "old": "if start == end:"
+        },
+        "model": "AST search",
+        "passed": 3,
+        "regressions": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got -1",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if start >= end:",
+          "old": "if start == end:"
+        },
+        "model": "AST search",
+        "passed": 5,
+        "regressions": [],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "mid = start - (end - start) // 2",
+          "old": "mid = start + (end - start) // 2"
+        },
+        "model": "AST search",
+        "passed": 2,
+        "regressions": [
+          0,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got -3",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "mid = start + (end + start) // 2",
+          "old": "mid = start + (end - start) // 2"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          3
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'IndexError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if x <= arr[mid]:",
+          "old": "if x < arr[mid]:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if x > arr[mid]:",
+          "old": "if x < arr[mid]:"
+        },
+        "model": "AST search",
+        "passed": 5,
+        "regressions": [
+          3,
+          4
+        ],
+        "reject": "find_in_sorted([[2, 4, 6, 8, 10, 12, 14, 16, 18, 20], 18]) expected 8, got -1",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return binsearch(start + 1, mid)",
+          "old": "return binsearch(start, mid)"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'IndexError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return binsearch(start - 1, mid)",
+          "old": "return binsearch(start, mid)"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return binsearch(start, mid + 1)",
+          "old": "return binsearch(start, mid)"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return binsearch(start, mid - 1)",
+          "old": "return binsearch(start, mid)"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          4
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "elif x >= arr[mid]:",
+          "old": "elif x > arr[mid]:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "reject": "find_in_sorted([[3, 4, 5, 5, 5, 5, 6], 5]) expected 3, got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "elif x < arr[mid]:",
+          "old": "elif x > arr[mid]:"
+        },
+        "model": "AST search",
+        "passed": 4,
+        "regressions": [
+          3
+        ],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 3",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return binsearch(mid + 1, end)",
+          "old": "return binsearch(mid, end)"
+        },
+        "model": "AST search",
+        "passed": 7,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      }
+    ]
+  },
+  "gcd": {
+    "extra": 20,
+    "seconds": 2.49,
+    "sha": "a0ec600c411a124edcda62d627b22aa8ce29c4eda65dbf5927e12e4f3c344213",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 9,
+        "edit": {
+          "new": "return gcd(a, a % b)",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "cached Llama",
+        "passed": 4,
+        "regressions": [],
+        "reject": "gcd([37, 600]) expected 1, got 37",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 6
+      },
+      {
+        "choices": 8,
+        "edit": {
+          "new": "return gcd(b, a % b)",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "cached Llama",
+        "passed": 6,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 6
+      }
+    ]
+  },
+  "get_factors": {
+    "seconds": 14.73,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": 12,
+        "edit": {
+          "new": "if n % i != 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [3, 2, 3, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "choices": 11,
+        "edit": {
+          "new": "if n % i <= 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 5]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "choices": 10,
+        "edit": {
+          "new": "if n % i >= 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 2, 2, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n != 1:",
+          "old": "if n == 1:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got []",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n <= 1:",
+          "old": "if n == 1:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 5]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n >= 1:",
+          "old": "if n == 1:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got []",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "return [n]",
+          "old": "return []"
+        },
+        "model": "AST search",
+        "reject": "Old line must match exactly once in function body",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "for i in range(2, int(n ** 0.5) - 1):",
+          "old": "for i in range(2, int(n ** 0.5) + 1):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "for i in range(2 + 1, int(n ** 0.5) + 1):",
+          "old": "for i in range(2, int(n ** 0.5) + 1):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [4, 5]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "for i in range(2 - 1, int(n ** 0.5) + 1):",
+          "old": "for i in range(2, int(n ** 0.5) + 1):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got 'RecursionError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "for i in range(2, int(n ** 0.5) + 1 + 1):",
+          "old": "for i in range(2, int(n ** 0.5) + 1):"
+        },
+        "model": "AST search",
+        "passed": 2,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 5]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "for i in range(2, int(n ** 0.5) + 1 - 1):",
+          "old": "for i in range(2, int(n ** 0.5) + 1):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n % i != 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [3, 2, 3, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n % i <= 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 5]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "if n % i >= 0:",
+          "old": "if n % i == 0:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 2, 2, 2, 2]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      },
+      {
+        "edit": {
+          "new": "return [i] - get_factors(n // i)",
+          "old": "return [i] + get_factors(n // i)"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 11
+      }
+    ]
+  },
+  "is_valid_parenthesization": {
+    "extra": 20,
+    "seconds": 2.61,
+    "sha": "199d5fef091f2092c24b2569128400887754b47490598ae45729d2dcc4054944",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 9,
+        "edit": {
+          "new": "if depth <= 0:",
+          "old": "if depth < 0:"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [
+          0
+        ],
+        "reject": "is_valid_parenthesization(['((()()))()']) expected True, got False",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 3
+      },
+      {
+        "choices": 8,
+        "edit": {
+          "new": "return depth == 0",
+          "old": "return True"
+        },
+        "model": "cached Llama",
+        "passed": 3,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 3
+      }
+    ]
+  },
+  "levenshtein": {
+    "seconds": 23.72,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": 18,
+        "edit": {
+          "new": "levenshtein(source + 1,     target[1:]),",
+          "old": "levenshtein(source,     target[1:]),"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "choices": 18,
+        "edit": {
+          "new": "levenshtein(source - 1,     target[1:]),",
+          "old": "levenshtein(source,     target[1:]),"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "choices": 18,
+        "edit": {
+          "new": "if source == '' or target != '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if source != '' or target == '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if source <= '' or target == '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "reject": "  13:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "if source >= '' or target == '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if source == '' or target != '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "if source == '' or target <= '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "reject": "  11:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "if source == '' or target >= '':",
+          "old": "if source == '' or target == '':"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "elif source[0] != target[0]:",
+          "old": "elif source[0] == target[0]:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "elif source[0] <= target[0]:",
+          "old": "elif source[0] == target[0]:"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 8",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "elif source[0] >= target[0]:",
+          "old": "elif source[0] == target[0]:"
+        },
+        "model": "AST search",
+        "reject": "  13:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "return levenshtein(source[1:], target[1:])",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "reject": "  11:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "return 1 - levenshtein(source[1:], target[1:])",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "reject": "  11:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "return 1 + levenshtein(source[1:] + 1, target[1:])",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return 1 + levenshtein(source[1:] - 1, target[1:])",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return 1 + levenshtein(source[1:], target[1:] + 1)",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return 1 + levenshtein(source[1:], target[1:] - 1)",
+          "old": "return 1 + levenshtein(source[1:], target[1:])"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "return min(",
+          "old": "return 1 + min("
+        },
+        "model": "AST search",
+        "reject": "  11:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "return 1 - min(",
+          "old": "return 1 + min("
+        },
+        "model": "AST search",
+        "reject": "  13:   0x6284 - python.wasm!_start\nnote: using the `WASMTIME_BACKTRACE_DETAILS=1` environment variable may show more debugging information\n\nCaused by:\n    wasm trap: all fuel consumed by WebAssembly\n",
+        "seconds": 0,
+        "tokens": 0
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source + 1,     target[1:]),",
+          "old": "levenshtein(source,     target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source - 1,     target[1:]),",
+          "old": "levenshtein(source,     target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:] + 1, target[1:]),",
+          "old": "levenshtein(source[1:], target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:] - 1, target[1:]),",
+          "old": "levenshtein(source[1:], target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:], target[1:] + 1),",
+          "old": "levenshtein(source[1:], target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:], target[1:] - 1),",
+          "old": "levenshtein(source[1:], target[1:]),"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:] + 1, target)",
+          "old": "levenshtein(source[1:], target)"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:] - 1, target)",
+          "old": "levenshtein(source[1:], target)"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:], target + 1)",
+          "old": "levenshtein(source[1:], target)"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      },
+      {
+        "edit": {
+          "new": "levenshtein(source[1:], target - 1)",
+          "old": "levenshtein(source[1:], target)"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "levenshtein(['electron', 'neutron']) expected 3, got 'TypeError'",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 7
+      }
+    ]
+  },
+  "lis": {
+    "extra": 20,
+    "seconds": 1.8,
+    "sha": "e3247dbb0b0cc00547d0bfdb7f12604f02a670cfbcca7ffd255360319d3475d3",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 13,
+        "edit": {
+          "new": "if length <= longest or val < arr[ends[length + 1]]:",
+          "old": "if length == longest or val < arr[ends[length + 1]]:"
+        },
+        "model": "cached Llama",
+        "passed": 8,
+        "regressions": [],
+        "reject": "lis([[4, 1, 5, 3, 7, 6, 2]]) expected 3, got 2",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 12
+      },
+      {
+        "choices": 12,
+        "edit": {
+          "new": "if length >= longest or val < arr[ends[length + 1]]:",
+          "old": "if length == longest or val < arr[ends[length + 1]]:"
+        },
+        "model": "cached Llama",
+        "passed": 8,
+        "regressions": [],
+        "reject": "lis([[4, 1, 5, 3, 7, 6, 2]]) expected 3, got 2",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 12
+      },
+      {
+        "choices": 11,
+        "edit": {
+          "new": "longest = max(longest, length + 1)",
+          "old": "longest = length + 1"
+        },
+        "model": "cached Llama",
+        "passed": 12,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 12
+      }
+    ]
+  },
+  "max_sublist_sum": {
+    "extra": 20,
+    "seconds": 0.73,
+    "sha": "9d399bb1c5f4fd5a2f52a0f69271bb8963c3e629a7b0aff06d6167cc8a8d5d27",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 7,
+        "edit": {
+          "new": "max_ending_here = max(0, max_ending_here + x)",
+          "old": "max_ending_here = max_ending_here + x"
+        },
+        "model": "cached Llama",
+        "passed": 6,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 6
+      }
+    ]
+  },
+  "pascal": {
+    "extra": 20,
+    "seconds": 4.32,
+    "sha": "d962f4432ab55ca51bc3056149d90c5951a9db943d989a376bcb80381203709a",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 16,
+        "edit": {
+          "new": "upleft = rows[r + 1][c - 1] if c > 0 else 0",
+          "old": "upleft = rows[r - 1][c - 1] if c > 0 else 0"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], [1]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "choices": 15,
+        "edit": {
+          "new": "upleft = rows[r - 1][c + 1] if c > 0 else 0",
+          "old": "upleft = rows[r - 1][c - 1] if c > 0 else 0"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], [1]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "choices": 14,
+        "edit": {
+          "new": "upleft = rows[r - 1][c - 1] if c >= 0 else 0",
+          "old": "upleft = rows[r - 1][c - 1] if c > 0 else 0"
+        },
+        "model": "cached Llama",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], [2]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for r in range(1 + 1, n):",
+          "old": "for r in range(1, n):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for r in range(1 - 1, n):",
+          "old": "for r in range(1, n):"
+        },
+        "model": "AST search",
+        "passed": 0,
+        "regressions": [
+          0
+        ],
+        "reject": "pascal([1]) expected [[1]], got [[1], []]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for r in range(1, n + 1):",
+          "old": "for r in range(1, n):"
+        },
+        "model": "AST search",
+        "passed": 0,
+        "regressions": [
+          0
+        ],
+        "reject": "pascal([1]) expected [[1]], got [[1], [1]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for r in range(1, n - 1):",
+          "old": "for r in range(1, n):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for c in range(0 + 1, r):",
+          "old": "for c in range(0, r):"
+        },
+        "model": "AST search",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], []]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for c in range(0 - 1, r):",
+          "old": "for c in range(0, r):"
+        },
+        "model": "AST search",
+        "passed": 2,
+        "regressions": [],
+        "reject": "pascal([3]) expected [[1], [1, 1], [1, 2, 1]], got [[1], [1, 1], [1, 1, 2]]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      },
+      {
+        "edit": {
+          "new": "for c in range(0, r + 1):",
+          "old": "for c in range(0, r):"
+        },
+        "model": "AST search",
+        "passed": 5,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 5
+      }
+    ]
+  },
+  "quicksort": {
+    "extra": 20,
+    "seconds": 2.21,
+    "sha": "3ae270b718388212d75a645cf5b2f453ff1a42e7637ebc257a0ec615c5a584d1",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": 7,
+        "edit": {
+          "new": "lesser = quicksort([x for x in arr[1:] if x > pivot])",
+          "old": "lesser = quicksort([x for x in arr[1:] if x < pivot])"
+        },
+        "model": "cached Llama",
+        "passed": 0,
+        "regressions": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "reject": "quicksort([[1, 2, 6, 72, 7, 33, 4]]) expected [1, 2, 4, 6, 7, 33, 72], got [72, 6, 72, 2, 72, 6, 72, 1, 72, 6, 72, 2, 72, 6, 72]",
+        "seconds": 0,
+        "tokens": 0,
+        "total": 13
+      },
+      {
+        "choices": 6,
+        "edit": {
+          "new": "greater = quicksort([x for x in arr[1:] if x >= pivot])",
+          "old": "greater = quicksort([x for x in arr[1:] if x > pivot])"
+        },
+        "model": "cached Llama",
+        "passed": 13,
+        "regressions": [],
+        "seconds": 0,
+        "tokens": 0,
+        "total": 13
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+.venv/
+*.log
+*.db*
+runtime*/
+runtime.zip
+__pycache__/
+.ruff_cache/
+.env
+historical.jsonl
+*.zip

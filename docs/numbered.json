@@ -1,0 +1,361 @@
+{
+  "bitcount": {
+    "seconds": 0.8,
+    "status": "error",
+    "trace": []
+  },
+  "find_in_sorted": {
+    "seconds": 15.66,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(0, len(arr) - 1)",
+          "old": "return binsearch(0, len(arr))"
+        },
+        "model": "llama3.2",
+        "passed": 5,
+        "regressions": [],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 7.656,
+        "tokens": 345,
+        "total": 7
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(0, len(arr) - 1)",
+          "old": "return binsearch(0, len(arr))"
+        },
+        "model": "llama3.2",
+        "passed": 5,
+        "regressions": [],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 3.734,
+        "tokens": 418,
+        "total": 7
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return binsearch(0, len(arr) - 1)",
+          "old": "return binsearch(0, len(arr))"
+        },
+        "model": "llama3.2",
+        "passed": 5,
+        "regressions": [],
+        "reject": "find_in_sorted([[1, 2, 3, 4, 6, 7, 8], 5]) expected -1, got 'RecursionError'",
+        "seconds": 2.078,
+        "tokens": 418,
+        "total": 7
+      }
+    ]
+  },
+  "gcd": {
+    "seconds": 12.84,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return gcd(a // b, b) if b != 0 else a",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "gcd([13, 13]) expected 13, got 'RecursionError'",
+        "seconds": 4.563,
+        "tokens": 238,
+        "total": 6
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return gcd(a // b, b) if b != 0 else a",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "gcd([13, 13]) expected 13, got 'RecursionError'",
+        "seconds": 3.734,
+        "tokens": 293,
+        "total": 6
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return gcd(a // b, b) if b != 0 else a",
+          "old": "return gcd(a % b, b)"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "gcd([13, 13]) expected 13, got 'RecursionError'",
+        "seconds": 2.328,
+        "tokens": 291,
+        "total": 6
+      }
+    ]
+  },
+  "get_factors": {
+    "seconds": 12.24,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [i] + get_factors(n // i)",
+          "old": "return [i] + get_factors(n // i)"
+        },
+        "model": "llama3.2",
+        "reject": "Expected a different single line",
+        "seconds": 4.828,
+        "tokens": 305
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [i, n // i] + get_factors(n // i)",
+          "old": "return [i] + get_factors(n // i)"
+        },
+        "model": "llama3.2",
+        "passed": 2,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 50, 2, 25, 5, 5]",
+        "seconds": 2.844,
+        "tokens": 351,
+        "total": 11
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "return [i, n // i] + get_factors(n // i)",
+          "old": "return [i] + get_factors(n // i)"
+        },
+        "model": "llama3.2",
+        "passed": 2,
+        "regressions": [],
+        "reject": "get_factors([100]) expected [2, 2, 5, 5], got [2, 50, 2, 25, 5, 5]",
+        "seconds": 3.047,
+        "tokens": 387,
+        "total": 11
+      }
+    ]
+  },
+  "is_valid_parenthesization": {
+    "seconds": 9.82,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "for paren in parens:",
+          "old": "if paren == '(':"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 4.641,
+        "tokens": 278,
+        "total": 3
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "for paren in parens:",
+          "old": "if paren == '(':"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 1.953,
+        "tokens": 322,
+        "total": 3
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "for paren in parens:",
+          "old": "if paren == '(':"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [
+          1
+        ],
+        "reject": "is_valid_parenthesization([')()(']) expected False, got True",
+        "seconds": 1.297,
+        "tokens": 322,
+        "total": 3
+      }
+    ]
+  },
+  "levenshtein": {
+    "seconds": 0.46,
+    "status": "error",
+    "trace": []
+  },
+  "lis": {
+    "seconds": 19.55,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val] if longest > 0 else []",
+          "old": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]"
+        },
+        "model": "llama3.2",
+        "passed": 8,
+        "regressions": [],
+        "reject": "lis([[4, 1, 5, 3, 7, 6, 2]]) expected 3, got 2",
+        "seconds": 7.406,
+        "tokens": 379,
+        "total": 12
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val] if longest > 0 else []",
+          "old": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]"
+        },
+        "model": "llama3.2",
+        "passed": 8,
+        "regressions": [],
+        "reject": "lis([[4, 1, 5, 3, 7, 6, 2]]) expected 3, got 2",
+        "seconds": 5.468,
+        "tokens": 481,
+        "total": 12
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val] if longest > 0 else []",
+          "old": "prefix_lengths = [j for j in range(1, longest + 1) if arr[ends[j]] < val]"
+        },
+        "model": "llama3.2",
+        "passed": 8,
+        "regressions": [],
+        "reject": "lis([[4, 1, 5, 3, 7, 6, 2]]) expected 3, got 2",
+        "seconds": 4.265,
+        "tokens": 481,
+        "total": 12
+      }
+    ]
+  },
+  "max_sublist_sum": {
+    "seconds": 33.8,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "for x in arr:",
+          "old": "for x in arr:"
+        },
+        "model": "llama3.2",
+        "reject": "Expected a different single line",
+        "seconds": 8.734,
+        "tokens": 305
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "for x in arr:\n    max_ending_here = max_ending_here + x\n    max_so_far = max(max_so_far, max_ending_here)\n",
+          "old": "for x in arr:"
+        },
+        "model": "llama3.2",
+        "reject": "Expected a different single line",
+        "seconds": 16.328,
+        "tokens": 370
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "for x in arr:\n    max_ending_here = max_ending_here + x\n    max_so_far = max(max_so_far, max_ending_here)\n",
+          "old": "for x in arr:"
+        },
+        "model": "llama3.2",
+        "reject": "Expected a different single line",
+        "seconds": 7.984,
+        "tokens": 400
+      }
+    ]
+  },
+  "pascal": {
+    "seconds": 24.26,
+    "status": "failed",
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "row = []\n",
+          "old": "for c in range(0, r):"
+        },
+        "model": "llama3.2",
+        "reject": "unexpected indent (<unknown>, line 7)",
+        "seconds": 8.171,
+        "tokens": 347
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "upleft = rows[r - 1][c] if c > 0 else 0",
+          "old": "upleft = rows[r - 1][c - 1] if c > 0 else 0"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], [1]]",
+        "seconds": 8.438,
+        "tokens": 398,
+        "total": 5
+      },
+      {
+        "choices": null,
+        "edit": {
+          "new": "upleft = rows[r - 1][c] if c > 0 else 0",
+          "old": "upleft = rows[r - 1][c - 1] if c > 0 else 0"
+        },
+        "model": "llama3.2",
+        "passed": 1,
+        "regressions": [],
+        "reject": "pascal([2]) expected [[1], [1, 1]], got [[1], [1]]",
+        "seconds": 4.312,
+        "tokens": 438,
+        "total": 5
+      }
+    ]
+  },
+  "quicksort": {
+    "extra": 20,
+    "seconds": 15.34,
+    "sha": "a9f329b846b92a4393e007f143f5d731c57778757b22d99b5e7d72a482712bfd",
+    "status": "review",
+    "total": 20,
+    "trace": [
+      {
+        "choices": null,
+        "edit": {
+          "new": "lesser = quicksort([x for x in arr[1:] if x <= pivot])",
+          "old": "lesser = quicksort([x for x in arr[1:] if x < pivot])"
+        },
+        "model": "llama3.2",
+        "passed": 13,
+        "regressions": [],
+        "seconds": 13.235,
+        "tokens": 355,
+        "total": 13
+      }
+    ]
+  }
+}

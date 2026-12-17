@@ -4,6 +4,17 @@
 
 [Explore the interactive repairs](https://charanneelam123-dot.github.io/agentlab/) · [Read the experiment](RESULTS.md) · [Replay the accepted patches](verify.py)
 
+## Run an actual repair
+
+[Open the live lab](https://charanneelam123-dot.github.io/agentlab/). Select gcd and click **Run repair**. Expand any trial to inspect the change, then try First available with the same edit limit.
+
+The browser executes Python via Pyodide 0.27.7 in a disposable Web Worker. It generates edits using the same mutation and patch validation code as the local workflow. A small logistic regression model ranks them by features of the changed tokens. Each task has a separate model trained on labeled proposals from the other nine tasks. This is a development demo on familiar exercises. It does not run the local Ollama models or LangGraph server.
+
+A new run replays candidate code against the supplied tests, then checks the first passing candidate on 20 extra examples. The worker has a 90-second timeout and a 12,000-line execution limit per input. Only packaged source runs. No user code, credentials or application server required. The first run fetches the Python runtime from jsDelivr. Rebuild the worker inputs with `python bundle.py` after changing fixtures, candidate rules or training traces.
+
+## Recorded experiment
+
+
 I started with a simple idea. Give a local model a broken function and a failing example, then ask for a one-line fix. Llama 3.2 solved **0 of 10** exercises. When I gave it a menu of possible edits, it solved **6 of 10**. Trying the first available edit from the same menu solved **2 of 10**.
 
 | Approach | Tasks passing the supplied tests and 20 additional cases each |

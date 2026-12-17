@@ -1,13 +1,30 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AgentLab — Charan Neelam</title>
+<title>AgentLab | Run a Python repair</title><meta property="og:image" content="https://charanneelam123-dot.github.io/agentlab/AgentLab.png">
 <style>
 *{box-sizing:border-box}body{background:#f6f5f0;color:#162821;margin:auto;max-width:1120px;padding:0 4vw 70px;font:16px/1.5 system-ui}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid #bdc7bf}a{color:#006d55;text-underline-offset:4px}b{letter-spacing:-.5px}h1{font:normal clamp(42px,6vw,76px)/1.03 Georgia;letter-spacing:-2px;margin:22px 0}p{max-width:690px;color:#495a52}small,label,button,code{font:13px/1.5 ui-monospace,Consolas,monospace}small,label{letter-spacing:1px;text-transform:uppercase}section{margin:44px 0}button{cursor:pointer;background:none;border:1px solid #b7c2bb;border-radius:5px;text-align:left;padding:10px;color:inherit}button:hover,button.active{border-color:#086b53;box-shadow:0 0 0 1px #086b53}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}.grid strong{font:normal 36px Georgia;display:block;margin:16px 0 8px}.track{background:#dfe2da;height:6px;display:block}.track i{background:#097957;display:block;height:100%}.active{background:#e5efe6}article{display:grid;grid-template-columns:32% 1fr;gap:20px}nav button{display:block;width:100%;border-color:transparent;border-bottom-color:#d8ded7;overflow-wrap:anywhere}nav span{float:right}.ok{color:#057752}.bad{color:#9e4322}#trace{background:#142720;border-radius:8px;color:#eef6ed;padding:25px;min-width:0}#trace p{color:#baced0;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;background:#0e1d19;padding:12px;border-radius:4px}.green{color:#9decaf}.red{color:#ffb499}h2{font:normal 28px Georgia;overflow-wrap:anywhere}hr{border:none;border-top:1px solid #385047;margin:20px 0}@media(max-width:680px){article{grid-template-columns:1fr}nav{max-height:210px;overflow:auto}}
 </style>
 <header><b>◩ AgentLab / Charan Neelam</b><a href="https://github.com/charanneelam123-dot/agentlab">View source ↗</a></header>
-<section><small>Experiment 01 &nbsp; / &nbsp; Automated Python repair</small><h1>Can a small model<br>pick the right patch?</h1><p>Ten broken functions. Three ranked attempts, then optional search. Compare writing a fix from scratch with choosing from a list of edits. Every successful patch gets twenty more tests the model never saw.</p></section>
+<style>
+#live{background:#142720;color:#ecf7ef;padding:clamp(18px,3vw,38px);border-radius:14px;margin-top:24px}
+#live h1{font-size:clamp(36px,5vw,62px);letter-spacing:-1px;margin:14px 0}
+#live p{color:#c4d7cf;font-size:15px}#live select,#run{font:15px system-ui;border:1px solid #587569;border-radius:6px;height:44px;padding:0 12px;background:#203b31;color:white;width:100%}
+#live label{display:grid;gap:8px;min-width:0;font-size:11px}
+#live form{display:grid;grid-template-columns:1.5fr 1.2fr .8fr 1fr;gap:12px;align-items:end;margin:26px 0 18px}
+#run{background:#bcf492;color:#142720;font-weight:650;text-align:center;cursor:pointer}
+#live details{padding:10px 0;border-top:1px solid #456354}#live summary{cursor:pointer}#statusLine{display:block;color:#bcf492;margin:12px 0;font-size:16px}
+@media(max-width:770px){#live form{grid-template-columns:1fr 1fr}#live select{font-size:13px;padding:0 4px}}
+</style>
+<section id="live"><small>Live lab &nbsp; / &nbsp; Python in your browser</small>
+<h1>Can you fix the failing test?</h1>
+<p>Pick a broken function. AgentLab generates edits, ranks them and runs the tests. Expand a trial to see the exact line it changed.</p>
+<form onsubmit="return false"><label>Function<select id="pick"><option >bitcount</option><option >find_in_sorted</option><option selected>gcd</option><option >get_factors</option><option >is_valid_parenthesization</option><option >levenshtein</option><option >lis</option><option >max_sublist_sum</option><option >pascal</option><option >quicksort</option></select></label><label>Strategy<select id="mode"><option value="learned">Learned ranking</option><option value="order">First available</option></select></label><label>Edit limit<select id="budget"><option>3</option><option>8</option><option selected>28</option></select></label><button id="run" type="button">Run repair</button></form>
+<output id="statusLine" aria-live="polite"></output><div id="liveLog"></div>
+<p>First run downloads Python (~14 MB). This demo uses a small logistic model and a line limit. It runs locally with no login. The Llama and Qwen trials below were recorded separately.</p>
+</section><script src="live.js"></script>
+<section><small>Experiment 01 &nbsp; / &nbsp; Automated Python repair</small><h1>How did Llama and Qwen compare?</h1><p>Ten broken functions. Three ranked attempts, then optional search. Compare writing a fix from scratch with choosing from a list of edits. Every successful patch gets twenty more tests the model never saw.</p></section>
 <small>Tasks passing both test sets · select a strategy</small><div class="grid" id="scores"></div>
-<section><div class="row"><h2>Inspect a repair</h2><small>Recorded runs · read only</small></div><article><nav id="tasks"></nav><div id="trace"></div></article></section>
+<section><div class="row"><h2>Inspect a repair</h2><small>Recorded trials</small></div><article><nav id="tasks"></nav><div id="trace"></div></article></section>
 <p>These public exercises informed the repair rules. Results describe this task set only. The first two strategies stopped on two execution limits. Later strategies can attempt a repair after a fuel limit. Timing includes local queueing. Replay + search replays Llama choices before additional search, excluding model latency.</p>
 <footer><span>Built by Charan Neelam</span><a href="https://github.com/charanneelam123-dot/agentlab/blob/main/RESULTS.md">Method &amp; limitations ↗</a></footer>
 <script>

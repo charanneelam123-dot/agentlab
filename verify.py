@@ -9,7 +9,9 @@ from holdout import validate, examples
 
 def verify():
     checked = set()
-    for path in sorted(Path("docs").glob("*.json")):
+    # tasks.json contains browser inputs. Require every published strategy by name.
+    for strategy in ("lab", "numbered", "control", "ranked", "coder", "hybrid"):
+        path = Path("docs", strategy + ".json")
         runs = json.loads(path.read_text())
         assert len(runs) == 10
         for name, run in runs.items():

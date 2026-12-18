@@ -14,7 +14,7 @@ def runtime():
     return e, w.Module.from_file(e, "runtime/python.wasm")
 
 
-def run(code):
+def run(code, *, fuel=2_000_000_000):
     e, module = runtime()
     out, err = bytearray(), bytearray()
 
@@ -33,7 +33,7 @@ def run(code):
     cfg.stderr_custom = sink(err)
     with w.Store(e) as s, w.Linker(e) as linker:
         s.set_limits(memory_size=128 * 1024**2)
-        s.set_fuel(2_000_000_000)
+        s.set_fuel(fuel)
         s.set_wasi(cfg)
         linker.define_wasi()
         try:
@@ -46,7 +46,7 @@ def run(code):
     return out.decode()
 
 
-def check(src, fn, cases):
+def check(src, fn, cases, *, fuel=2_000_000_000):
     code = f"""import json
 ns={{}}
 exec({src!r},ns)
@@ -57,7 +57,7 @@ for args in {[x[0] for x in cases]!r}:
         result=json.dumps(['error',type(e).__name__])
     print(result,flush=True)
 """
-    rows = [json.loads(x) for x in run(code).splitlines()]
+    rows = [json.loads(x) for x in run(code, fuel=fuel).splitlines()]
     if len(rows) != len(cases):
         raise ValueError("Unexpected output count")
     return [

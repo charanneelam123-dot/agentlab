@@ -1,0 +1,227 @@
+{
+  "thefuck-31": {
+    "baseline": 1,
+    "status": "miss",
+    "attempts": [
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return '{} --staged'.format(command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 3.046,
+          "input": 151,
+          "output": 25
+        },
+        "rejected": "ValueError"
+      },
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return '{} --staged'.format(command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.922,
+          "input": 179,
+          "output": 25
+        },
+        "rejected": "ValueError"
+      },
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return '{} --staged'.format(command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 2.141,
+          "input": 207,
+          "output": 25
+        },
+        "rejected": "ValueError"
+      }
+    ]
+  },
+  "thefuck-32": {
+    "baseline": 2,
+    "status": "miss",
+    "attempts": [
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return 'ls' in command.script and not ('ls -' in command.script and 'ls -a' in command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 2.859,
+          "input": 139,
+          "output": 41
+        },
+        "visible": 2
+      },
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return 'ls' in command.script and not ('ls -' in command.script or 'ls -a' in command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 3.437,
+          "input": 188,
+          "output": 38
+        },
+        "visible": 2
+      },
+      {
+        "edit": {
+          "line": 2,
+          "replacement": "return 'ls' in command.script and not ('ls -' in command.script or 'ls -a' in command.script)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 3.469,
+          "input": 238,
+          "output": 41
+        },
+        "visible": 2
+      }
+    ]
+  },
+  "tqdm-1": {
+    "baseline": 1,
+    "status": "miss",
+    "attempts": [
+      {
+        "edit": {
+          "line": 11,
+          "replacement": "import numpy as np"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.735,
+          "input": 299,
+          "output": 21
+        },
+        "rejected": "ValueError"
+      },
+      {
+        "edit": {
+          "line": 11,
+          "replacement": "from tqdm.auto import tqdm_class"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.578,
+          "input": 323,
+          "output": 19
+        },
+        "rejected": "ValueError"
+      },
+      {
+        "edit": {
+          "line": 11,
+          "replacement": "from tqdm import tqdm_class"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.5,
+          "input": 349,
+          "output": 18
+        },
+        "rejected": "ValueError"
+      }
+    ]
+  },
+  "youtube-dl-28": {
+    "baseline": 2,
+    "status": "miss",
+    "attempts": [
+      {
+        "edit": {
+          "line": 15,
+          "replacement": "return compat_chr(int(numstr, base))"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 2.11,
+          "input": 360,
+          "output": 25
+        },
+        "rejected": "ValueError"
+      },
+      {
+        "edit": {
+          "line": 15,
+          "replacement": "return compat_chr(int(numstr, base)) if numstr else compat_chr(0)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 2.656,
+          "input": 389,
+          "output": 34
+        },
+        "visible": 2
+      },
+      {
+        "edit": {
+          "line": 15,
+          "replacement": "return compat_chr(int(numstr, base)) if numstr else compat_chr(0)"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 2.968,
+          "input": 447,
+          "output": 31
+        },
+        "visible": 2
+      }
+    ]
+  },
+  "youtube-dl-29": {
+    "baseline": 1,
+    "status": "miss",
+    "attempts": [
+      {
+        "edit": {
+          "line": 56,
+          "replacement": "if upload_date is None:"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 13.078,
+          "input": 951,
+          "output": 22
+        },
+        "rejected": "IndentationError"
+      },
+      {
+        "edit": {
+          "line": 56,
+          "replacement": "if not upload_date:"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.969,
+          "input": 976,
+          "output": 21
+        },
+        "rejected": "IndentationError"
+      },
+      {
+        "edit": {
+          "line": 56,
+          "replacement": "if not upload_date:"
+        },
+        "metrics": {
+          "model": "qwen2.5-coder:3b",
+          "seconds": 1.953,
+          "input": 1000,
+          "output": 21
+        },
+        "rejected": "IndentationError"
+      }
+    ]
+  }
+}

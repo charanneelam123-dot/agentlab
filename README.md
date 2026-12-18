@@ -4,6 +4,8 @@
 
 [Explore the interactive repairs](https://charanneelam123-dot.github.io/agentlab/) · [Read the experiment](RESULTS.md) · [Replay the accepted patches](verify.py)
 
+[Five real bug reports and why the model missed them](FIELD_NOTES.md) · [Contribute a counterexample](CONTRIBUTING.md)
+
 ## Run an actual repair
 
 [Open the live lab](https://charanneelam123-dot.github.io/agentlab/). Select gcd and click **Run repair**. Expand any trial to inspect the change, then try First available with the same edit limit.

@@ -26,7 +26,7 @@
 <small>Tasks passing both test sets · select a strategy</small><div class="grid" id="scores"></div>
 <section><div class="row"><h2>Inspect a repair</h2><small>Recorded trials</small></div><article><nav id="tasks"></nav><div id="trace"></div></article></section>
 <p>These public exercises informed the repair rules. Results describe this task set only. The first two strategies stopped on two execution limits. Later strategies can attempt a repair after a fuel limit. Timing includes local queueing. Replay + search replays Llama choices before additional search, excluding model latency.</p>
-<footer><span>Built by Charan Neelam</span><a href="https://github.com/charanneelam123-dot/agentlab/blob/main/RESULTS.md">Method &amp; limitations ↗</a></footer>
+<footer><a href="https://github.com/charanneelam123-dot/agentlab/issues/new?template=repair-report.yml">Report a counterexample ↗</a><a href="https://github.com/charanneelam123-dot/agentlab/blob/main/RESULTS.md">Method &amp; limitations ↗</a></footer>
 <script>
 const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const labels={lab:'Llama · original',numbered:'Llama · line',control:'First available',ranked:'Llama · rank',coder:'Qwen · rank',hybrid:'Replay + search'}

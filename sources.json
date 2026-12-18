@@ -1,0 +1,72 @@
+{
+  "thefuck-31": {
+    "repo": "nvbn/thefuck",
+    "rev": "66e2ec7e3f0d3f848c01d87bb3503b0ff90fc78a",
+    "path": "thefuck/rules/git_diff_staged.py",
+    "fn": "get_new_command",
+    "sha256": "b4666d8b46904af189d077f88c07b39028d673b75bb5781db8763927f4efd5e1",
+    "reference": {
+      "repo": "nvbn/thefuck",
+      "rev": "1285303363bc420bd7606bd5f808e3f2b4f0e83f",
+      "path": "thefuck/rules/git_diff_staged.py",
+      "fn": "get_new_command",
+      "sha256": "f372bb42413eed3943fbbc7c3750273be05e9ea2539837bc2f50013bf507634b"
+    }
+  },
+  "thefuck-32": {
+    "repo": "nvbn/thefuck",
+    "rev": "cb33c912e5f2f4c2da6b70d708ff0437bfcd3b94",
+    "path": "thefuck/rules/ls_lah.py",
+    "fn": "match",
+    "sha256": "db18e372f71c1a8439b504db5b9f3eab31db94770d2d6f89c2d249c75e388a9d",
+    "reference": {
+      "repo": "nvbn/thefuck",
+      "rev": "25cc98a21a3450a046caf418f08713c82a290805",
+      "path": "thefuck/rules/ls_lah.py",
+      "fn": "match",
+      "sha256": "256a81fc75b60585db31c7125794ac9dd37afe91eaecdec04fc9b057209a27e8"
+    }
+  },
+  "tqdm-1": {
+    "repo": "tqdm/tqdm",
+    "rev": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+    "path": "tqdm/contrib/__init__.py",
+    "fn": "tenumerate",
+    "sha256": "888b53e806d10c3eab736c0fb54a717eccc515c9da5bc60e1aaca86dac5ca58c",
+    "reference": {
+      "repo": "tqdm/tqdm",
+      "rev": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+      "path": "tqdm/contrib/__init__.py",
+      "fn": "tenumerate",
+      "sha256": "1baccbfb4af6cdb329e39465ba846cf0ee30ec60db6192bbb70d133f9b851f55"
+    }
+  },
+  "youtube-dl-28": {
+    "repo": "ytdl-org/youtube-dl",
+    "rev": "bd1512d19649c280197729814766d590ea6c023b",
+    "path": "youtube_dl/utils.py",
+    "fn": "_htmlentity_transform",
+    "sha256": "ec591dc3f4297df541f1a47950d74af547b4f925b66fc9c07022cb8294f2de7c",
+    "reference": {
+      "repo": "ytdl-org/youtube-dl",
+      "rev": "7aefc49c4013efb5056b2c1237e22c52cb5d3c49",
+      "path": "youtube_dl/utils.py",
+      "fn": "_htmlentity_transform",
+      "sha256": "19474b684a8af55d1e7a4138c8a53ea57e2d8fb979f33c2389da24bcaa25721a"
+    }
+  },
+  "youtube-dl-29": {
+    "repo": "ytdl-org/youtube-dl",
+    "rev": "c514b0ec655b23e7804eb18df04daa863d973f32",
+    "path": "youtube_dl/utils.py",
+    "fn": "unified_strdate",
+    "sha256": "36697f62507ee9c9c5c37cc7d9178c1a84f113320c0ae9e2b1489fd5ae083f43",
+    "reference": {
+      "repo": "ytdl-org/youtube-dl",
+      "rev": "6a750402787dfc1f39a9ad347f2d78ae1c94c52c",
+      "path": "youtube_dl/utils.py",
+      "fn": "unified_strdate",
+      "sha256": "d9c6eb0dd1ba99970c804c90850f09e8d8ffc7ab9c4b1eace3d85a6d9bc0ad2e"
+    }
+  }
+}

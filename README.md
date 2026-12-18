@@ -118,3 +118,8 @@ Ten fixtures from [QuixBugs](https://github.com/jkoppel/QuixBugs/tree/4257f44b0f
     python report.py
 
 The historical script orders patch paths by SHA-256 and selects 100 patches with one removed line followed by one to three additions. It supplies nearby context and the marked old line without the expected replacement. Other hunks can exist. Exact replacement is a strict diagnostic, not a functional solve rate. The script resumes from historical.jsonl. Use a fresh directory for a different model. The model tag may change. Hardware, scheduling and cache state affect timings.
+
+
+## License
+
+Original project code is available under the [MIT License](LICENSE). The QuixBugs examples in [fixtures](fixtures/) and their bundled copies in the browser demo retain the [original copyright and MIT notice](fixtures/LICENSE).
